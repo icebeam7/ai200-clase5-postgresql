@@ -1,0 +1,86 @@
+[
+  {
+    "source_key": "azure-pg-01",
+    "title": "Azure Database for PostgreSQL Flexible Server",
+    "category": "database",
+    "department": "platform",
+    "content": "Azure Database for PostgreSQL Flexible Server es un servicio administrado. Ofrece copias de seguridad, opciones de alta disponibilidad, ajustes de CPU y almacenamiento, parámetros del servidor y acceso por redes públicas o privadas. PostgreSQL permite consultas SQL parametrizadas."
+  },
+  {
+    "source_key": "azure-pg-02",
+    "title": "Extensión pgvector",
+    "category": "vector",
+    "department": "ai",
+    "content": "pgvector agrega el tipo vector y operadores de distancia. Para similitud coseno, se ordena por embedding <=> vector_consulta. Permite búsquedas exactas e índices aproximados HNSW e IVFFlat."
+  },
+  {
+    "source_key": "azure-pg-03",
+    "title": "HNSW para consultas vectoriales",
+    "category": "vector",
+    "department": "ai",
+    "content": "HNSW construye un grafo para búsqueda aproximada de vecinos cercanos. Los parámetros m y ef_construction influyen en la construcción del índice; hnsw.ef_search influye en la búsqueda y el compromiso entre recall y latencia."
+  },
+  {
+    "source_key": "azure-pg-04",
+    "title": "IVFFlat y listas",
+    "category": "vector",
+    "department": "ai",
+    "content": "IVFFlat agrupa vectores en listas. La calidad de la búsqueda depende de las listas y de ivfflat.probes. Se recomienda crear el índice después de cargar suficiente información y medir recall contra búsqueda exacta."
+  },
+  {
+    "source_key": "azure-pg-05",
+    "title": "Filtros de metadatos en RAG",
+    "category": "rag",
+    "department": "ai",
+    "content": "Un sistema RAG puede combinar una pregunta vectorizada con filtros SQL estructurados, por ejemplo departamento, categoría y metadatos JSONB. La respuesta final se genera con un modelo usando fragmentos recuperados como contexto y citas de las fuentes."
+  },
+  {
+    "source_key": "azure-pg-06",
+    "title": "Seguridad y aislamiento de datos",
+    "category": "security",
+    "department": "security",
+    "content": "Protege credenciales de base de datos, configura TLS y firewall con IPs específicas. Utiliza autenticación Microsoft Entra cuando corresponda y evita interpolar directamente datos de usuario en consultas SQL."
+  },
+  {
+    "source_key": "azure-pg-07",
+    "title": "PgBouncer",
+    "category": "performance",
+    "department": "platform",
+    "content": "PgBouncer ofrece pooling de conexiones. En Azure Database for PostgreSQL Flexible Server está disponible integrado para General Purpose y Memory Optimized. Se conecta al mismo host por el puerto 6432; PostgreSQL directo usa 5432."
+  },
+  {
+    "source_key": "azure-pg-08",
+    "title": "Dimensionamiento y monitoreo",
+    "category": "performance",
+    "department": "platform",
+    "content": "Los índices vectoriales demandan memoria, CPU y almacenamiento. EXPLAIN (ANALYZE, BUFFERS) ayuda a revisar planes y bloques. Se deben medir p50 y p95 de latencia y ajustar el dimensionamiento de forma iterativa."
+  },
+  {
+    "source_key": "azure-pg-09",
+    "title": "Buenas prácticas con embeddings",
+    "category": "rag",
+    "department": "ai",
+    "content": "Un embedding es una representación numérica de un texto. Los documentos y preguntas deben usar el mismo espacio vectorial y dimensiones compatibles. Cambiar de modelo requiere normalmente reindexar el contenido."
+  },
+  {
+    "source_key": "azure-pg-10",
+    "title": "Diseño relacional con JSONB",
+    "category": "database",
+    "department": "platform",
+    "content": "El modelo puede usar tablas normalizadas para documentos y fragmentos, claves foráneas para integridad, columnas de texto y categoría e información flexible en JSONB. Los índices B-tree y GIN responden a patrones distintos de filtros."
+  },
+  {
+    "source_key": "azure-pg-11",
+    "title": "Evaluación de RAG",
+    "category": "rag",
+    "department": "ai",
+    "content": "La calidad del RAG se evalúa considerando relevancia de fragmentos, recall, precisión, latencia, fundamentación de respuestas y costo. Conviene presentar las fuentes al usuario y reconocer cuando la documentación es insuficiente."
+  },
+  {
+    "source_key": "azure-pg-12",
+    "title": "Índices y mantenimiento",
+    "category": "performance",
+    "department": "platform",
+    "content": "Para mantener el rendimiento de PostgreSQL es útil ejecutar ANALYZE después de cargas significativas. La actualización y eliminación de embeddings requiere observar el tamaño de índices, operaciones VACUUM y costos de reconstrucción."
+  }
+]

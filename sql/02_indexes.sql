@@ -1,0 +1,7 @@
+-- Crear SOLO uno de los índices vectoriales a la vez durante la comparación.
+-- HNSW: ejecuta el siguiente bloque de forma explícita cuando corresponda.
+-- CREATE INDEX chunks_embedding_hnsw_idx ON knowledge.chunks USING hnsw (embedding vector_cosine_ops) WITH (m = 16, ef_construction = 64);
+-- IVFFlat: conviene cargar datos antes de construirlo; lists ajustado al volumen.
+-- CREATE INDEX chunks_embedding_ivf_idx ON knowledge.chunks USING ivfflat (embedding vector_cosine_ops) WITH (lists = 10);
+-- DROP INDEX IF EXISTS knowledge.chunks_embedding_hnsw_idx;
+-- DROP INDEX IF EXISTS knowledge.chunks_embedding_ivf_idx;
