@@ -301,10 +301,10 @@ psql -v ON_ERROR_STOP=1 -f sql/01_schema.sql
 Además de los scripts de consola, puedes iniciar una interfaz Streamlit **local** con búsqueda semántica, filtro de categorías y RAG real:
 
 ```bash
-streamlit run src/web_app.py
+python -m streamlit run src/web_app.py
 ```
 
-Selecciona **Búsqueda semántica** o **RAG con respuesta generada**. La interfaz hace llamadas a la misma base de datos y a los deployments reales configurados en `.env`. No hospeda un backend en Azure; es una aplicación local.
+Ejecuta el comando desde la raíz del repositorio y con el entorno virtual activado. Selecciona **Búsqueda semántica** o **RAG con respuesta generada**. La interfaz hace llamadas a la misma base de datos y a los deployments reales configurados en `.env`. No hospeda un backend en Azure; es una aplicación local.
 
 ## Limpieza (irreversible)
 
